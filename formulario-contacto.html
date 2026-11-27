@@ -1,0 +1,10 @@
+<!-- Reemplazá el formulario actual de la sección #contacto por este bloque. Después agregá antes de </body>: <script src="/assets/antartida.js" defer></script> -->
+<form name="consultas" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-ant-form>
+<input type="hidden" name="form-name" value="consultas"><p class="hp"><label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label for="f-n">Nombre *</label><input id="f-n" name="nombre" required autocomplete="name">
+<label for="f-t">Teléfono / WhatsApp</label><input id="f-t" name="telefono" type="tel" autocomplete="tel">
+<label for="f-e">Email *</label><input id="f-e" name="email" type="email" required autocomplete="email">
+<label for="f-q">¿Qué necesitás?</label><select id="f-q" name="tipo"><option>Reparación / Service</option><option>Restauración</option><option>Compra de un equipo</option><option>Tocadiscos a medida</option><option>Otra consulta</option></select>
+<label for="f-m">Mensaje *</label><textarea id="f-m" name="mensaje" rows="4" required placeholder="Contanos qué equipo es y qué le pasa"></textarea>
+<label for="f-f">Foto del equipo (opcional, ayuda mucho a presupuestar)</label><input id="f-f" name="foto" type="file" accept="image/*">
+<button class="btn" type="submit" style="margin-top:14px">Enviar consulta</button><div class="ant-msg" role="status"></div></form>

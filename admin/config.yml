@@ -1,0 +1,58 @@
+backend: {name: git-gateway, branch: main}
+media_folder: assets/uploads
+public_folder: /assets/uploads
+collections:
+  - name: vinilos
+    label: Vinilos
+    files:
+      - name: vinilos
+        label: Catálogo de vinilos
+        file: data/vinilos.json
+        fields:
+          - label: Discos
+            name: items
+            widget: list
+            fields:
+              - {label: Artista, name: artista, widget: string}
+              - {label: Álbum, name: album, widget: string}
+              - {label: Género, name: genero, widget: string, required: false}
+              - {label: Año, name: anio, widget: string, required: false}
+              - {label: Estado del disco, name: estado, widget: select, options: [Nuevo, Usado]}
+              - {label: Estado de la tapa, name: estado_tapa, widget: string, required: false}
+              - {label: Precio (vacío = Consultar precio), name: precio, widget: string, required: false}
+              - {label: Disponibilidad, name: disponibilidad, widget: select, options: [Disponible, Consultar disponibilidad, Vendido]}
+              - {label: Descripción, name: descripcion, widget: text, required: false}
+              - {label: Foto de tapa, name: imagen, widget: image, required: false}
+  - name: remeras
+    label: Remeras
+    files:
+      - name: remeras
+        label: Catálogo de remeras
+        file: data/remeras.json
+        fields:
+          - label: Remeras
+            name: items
+            widget: list
+            fields:
+              - {label: Nombre del diseño, name: nombre, widget: string}
+              - {label: Talles, name: talles, widget: string, required: false}
+              - {label: Colores, name: colores, widget: string, required: false}
+              - {label: Precio, name: precio, widget: string, required: false}
+              - {label: Disponibilidad, name: disponibilidad, widget: select, options: [Disponible, Consultar disponibilidad]}
+              - {label: Descripción, name: descripcion, widget: text, required: false}
+              - {label: Foto, name: imagen, widget: image, required: false}
+  - name: galerias
+    label: Fotos de trabajos
+    files:
+      - name: galerias
+        label: Galerías
+        file: data/galerias.json
+        fields:
+          - label: Restauración de muebles
+            name: restauracion
+            widget: list
+            fields: [{label: Foto, name: src, widget: image}, {label: Descripción (alt), name: alt, widget: string}]
+          - label: Audio
+            name: audio
+            widget: list
+            fields: [{label: Foto, name: src, widget: image}, {label: Descripción (alt), name: alt, widget: string}]
